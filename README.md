@@ -93,7 +93,7 @@ In case using settings.json, the settings has 2 steps.
         "when": "editorTextFocus"
     },
     {
-        "key": "F21",
+        "key": "F2",
         "command": "extension.multiCommand.execute",
         "args": { "command": "multiCommand.swapChar" },
         "when": "editorTextFocus"
@@ -208,6 +208,23 @@ For example:
     }
 ],
 ```
+#### Multiple arguments to commands
+Now, you can pass an array of arguments to commands.
+For Example:
+
+```json
+{
+            "command": "multiCommand.helloWorld",
+            "sequence": [
+                {"command": "editor.action.insertLineAfter"},
+                {
+                    "command": "type",
+                    "args": [{"text": "Hello\n"},{"text": "world!"},]
+                },
+                {"command": "editor.action.insertLineAfter"},
+}
+```
+
 
 Current supported variables:
 
@@ -328,3 +345,11 @@ With Command Runner extension, you can write a command sequence with shell comma
 ```
 
 See the [Command Runner document](https://marketplace.visualstudio.com/items?itemName=edonet.vscode-command-runner) for details on how to use the extension.
+
+### Find all available command ids
+
+> Note: You can review the full set of VS Code commands via the Keyboard Shortcuts editor File > Preferences > Keyboard Shortcuts (on macOS Code > Preferences > Keyboard Shortcuts). The Keyboard Shortcuts editor lists all commands built into VS Code or contributed by extensions, along with their keybindings and visibility when clauses.
+
+To get the command's ID right click the command in the list > `Copy Command ID`
+
+From: https://code.visualstudio.com/api/references/commands
